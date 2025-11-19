@@ -1,0 +1,347 @@
+{
+    "login": {
+        "success": "Login realizado com sucesso!",
+        "error": "Erro ao fazer login. Verifique suas credenciais."
+    },
+    "register": {
+        "title": "Criar Conta",
+        "description": "Preencha os dados abaixo para criar sua conta",
+        "success": "Conta criada com sucesso!",
+        "error": "Erro ao criar conta. Tente novamente."
+    },
+    "common": {
+        "welcome": "Bem-vindo",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "saving": "Salvando..."
+    },
+    "sidebar": {
+        "scheduling": "Agendamento",
+        "calendar": "Calendário",
+        "chat": "Chat",
+        "scheduleProfiles": "Perfil de Horários",
+        "reports": "Relatórios",
+        "appointments": "Agendamentos",
+        "messages": "Mensagens",
+        "sellerArea": "Área do Vendedor",
+        "sales": "Vendas",
+        "createCoupons": "Criação de cupom",
+        "payments": "Pagamentos",
+        "artificialIntelligence": "Inteligência Artificial",
+        "assistants": "Assistentes",
+        "tools": "Ferramentas",
+        "enterprise": "Empresa",
+        "settings": "Configurações",
+        "emails": "E-mails",
+        "flows": "Flows",
+        "whatsapp": "Whatsapp",
+        "myPayments": "Meus pagamentos",
+        "administrative": "Administrativo",
+        "logs": "Logs",
+        "dashboard": "Dashboard",
+        "close": "Fechar",
+        "open": "Abrir"
+    },
+    "navbar": {
+        "accountSettings": "Configurações da Conta",
+        "notifications": "Notificações",
+        "billing": "Faturamento",
+        "upgradeToPro": "Atualizar para Pro",
+        "lightMode": "Modo Claro",
+        "darkMode": "Modo Escuro",
+        "logout": "Sair"
+    },
+    "calendar": {
+        "addEvent": "Novo Evento",
+        "views": {
+            "agenda": "Agenda",
+            "day": "Dia",
+            "week": "Semana",
+            "month": "Mês",
+            "year": "Ano"
+        },
+        "filter": {
+            "clearFilter": "Limpar Filtro"
+        },
+        "colors": {
+            "blue": "Azul",
+            "green": "Verde",
+            "red": "Vermelho",
+            "yellow": "Amarelo",
+            "purple": "Roxo",
+            "orange": "Laranja"
+        },
+        "userSelect": {
+            "selectUser": "Selecionar um usuário",
+            "all": "Todos"
+        },
+        "settings": {
+            "title": "Configurações do Calendário",
+            "useDarkMode": "Usar modo escuro",
+            "showConfirmationDialog": "Mostrar diálogo de confirmação ao soltar evento",
+            "useDotBadge": "Usar badge de ponto",
+            "use24HourFormat": "Usar formato de 24 horas",
+            "agendaViewGroupBy": "Agrupar visualização de agenda por",
+            "date": "Data",
+            "color": "Cor"
+        },
+        "dialog": {
+            "addEvent": {
+                "title": "Adicionar Novo Evento",
+                "description": "Crie um novo evento para seu calendário."
+            },
+            "editEvent": {
+                "title": "Editar Evento",
+                "description": "Modifique seu evento existente."
+            },
+            "deleteEvent": {
+                "title": "Você tem certeza absoluta?",
+                "description": "Esta ação não pode ser desfeita. Isso excluirá permanentemente seu evento e removerá os dados do evento de nossos servidores.",
+                "button": "Excluir"
+            },
+            "eventDetails": {
+                "responsible": "Responsável",
+                "startDate": "Data de Início",
+                "endDate": "Data de Término",
+                "description": "Descrição",
+                "at": "às",
+                "edit": "Editar",
+                "delete": "Excluir"
+            },
+            "form": {
+                "title": "Título",
+                "titlePlaceholder": "Digite um título",
+                "variant": "Variante",
+                "variantPlaceholder": "Selecione uma variante",
+                "description": "Descrição",
+                "descriptionPlaceholder": "Digite uma descrição",
+                "cancel": "Cancelar",
+                "saveChanges": "Salvar Alterações",
+                "createEvent": "Criar Evento",
+                "continue": "Continuar"
+            }
+        },
+        "toast": {
+            "eventCreated": "Evento criado com sucesso",
+            "eventUpdated": "Evento atualizado com sucesso",
+            "eventDeleted": "Evento excluído com sucesso",
+            "eventDeleteError": "Erro ao excluir evento",
+            "eventAddError": "Falha ao adicionar evento",
+            "eventEditError": "Falha ao editar evento"
+        },
+        "eventsList": {
+            "eventsOn": "Eventos em",
+            "more": "mais...",
+            "noEvents": "Nenhum evento para esta data.",
+            "events": "eventos"
+        },
+        "eventMove": {
+            "title": "Confirmar Movimentação de Evento",
+            "description": "Tem certeza de que deseja mover",
+            "from": "de",
+            "to": "para",
+            "moveEvent": "Mover Evento"
+        },
+        "agenda": {
+            "searchPlaceholder": "Digite um comando ou pesquise...",
+            "noResults": "Nenhum resultado encontrado."
+        },
+        "dayView": {
+            "happeningNow": "Acontecendo agora",
+            "noCurrentEvents": "Nenhum compromisso ou consulta no momento"
+        }
+    },
+    "enterprise": {
+        "title": "Minhas Empresas",
+        "subtitle": "Gerencie suas organizações e equipes",
+        "loading": "Carregando suas empresas...",
+        "error": "Erro ao carregar empresas. Por favor, tente novamente.",
+        "createButton": "Criar Empresa",
+        "editButton": "Editar",
+        "manageButton": "Gerenciar Empresa",
+        "members": "membros",
+        "calendars": "calendários",
+        "createdAt": "Criada em",
+        "pagination": {
+            "previous": "Anterior",
+            "next": "Próximo",
+            "page": "Página",
+            "of": "de"
+        },
+        "onboarding": {
+            "hero": {
+                "title": "Bem-vindo ao Gerenciamento de Empresas",
+                "subtitle": "Crie sua primeira empresa para desbloquear poderoso gerenciamento de calendários, colaboração em equipe e integração perfeita com o Google."
+            },
+            "features": {
+                "teamCollaboration": {
+                    "title": "Colaboração em Equipe",
+                    "description": "Convide membros da equipe, atribua funções e colabore perfeitamente em toda a sua organização."
+                },
+                "calendarManagement": {
+                    "title": "Gerenciamento de Calendários",
+                    "description": "Crie, gerencie e compartilhe calendários com sua equipe. Sincronize com o Google Calendar sem esforço."
+                },
+                "googleIntegration": {
+                    "title": "Integração com Google",
+                    "description": "Conecte-se perfeitamente com o Google Workspace. Importe e sincronize calendários automaticamente."
+                },
+                "enterpriseSecurity": {
+                    "title": "Segurança Empresarial",
+                    "description": "Controle de acesso baseado em funções, autenticação segura e proteção de dados para sua organização."
+                },
+                "lightningFast": {
+                    "title": "Extremamente Rápido",
+                    "description": "Atualizações em tempo real, sincronização instantânea e desempenho ultrarrápido para todas as suas necessidades."
+                },
+                "scaleWithEase": {
+                    "title": "Escale com Facilidade",
+                    "description": "De pequenas equipes a grandes organizações. Nossa plataforma cresce com as necessidades do seu negócio."
+                }
+            },
+            "benefits": {
+                "title": "Por que Criar uma Empresa?",
+                "saveTime": {
+                    "title": "Economize Tempo",
+                    "description": "Automatize o gerenciamento de calendários e reduza conflitos de agendamento em até 80%."
+                },
+                "betterCollaboration": {
+                    "title": "Melhor Colaboração",
+                    "description": "Mantenha todos na mesma página com calendários compartilhados e atualizações em tempo real."
+                },
+                "enterpriseSecurity": {
+                    "title": "Segurança de Nível Empresarial",
+                    "description": "Seus dados estão protegidos com medidas de segurança padrão do setor e criptografia."
+                },
+                "workFromAnywhere": {
+                    "title": "Trabalhe de Qualquer Lugar",
+                    "description": "Acesse seus calendários e equipe de qualquer dispositivo, em qualquer lugar do mundo."
+                }
+            }
+        },
+        "dialog": {
+            "create": {
+                "title": "Criar Nova Empresa",
+                "description": "Configure sua organização para começar a gerenciar calendários e equipes.",
+                "imageLabel": "Imagem da Empresa",
+                "nameLabel": "Nome da Empresa",
+                "namePlaceholder": "Acme Corporation",
+                "slugLabel": "Slug (URL)",
+                "slugPlaceholder": "acme-corp",
+                "slugHelp": "Isso será usado na URL da sua empresa",
+                "emailLabel": "E-mail",
+                "emailPlaceholder": "contato@acme.com",
+                "phoneLabel": "Telefone",
+                "phonePlaceholder": "+55 (11) 0000-0000",
+                "cnpjLabel": "CNPJ (Opcional)",
+                "cnpjPlaceholder": "00.000.000/0000-00",
+                "cancelButton": "Cancelar",
+                "createButton": "Criar Empresa",
+                "creatingButton": "Criando..."
+            },
+            "edit": {
+                "title": "Editar empresa",
+                "description": "Atualize as informações da sua empresa."
+            }
+        },
+        "toast": {
+            "createSuccess": "Empresa criada com sucesso!",
+            "createSuccessDescription": "{name} foi criada.",
+            "createError": "Erro ao criar empresa",
+            "createErrorDescription": "Ocorreu um erro ao criar a empresa.",
+            "updateSuccess": "Empresa atualizada com sucesso!",
+            "updateSuccessDescription": "{name} foi atualizada.",
+            "updateError": "Erro ao atualizar empresa",
+            "updateErrorDescription": "Ocorreu um erro ao atualizar a empresa.",
+            "deleteSuccess": "Empresa excluída com sucesso!",
+            "deleteSuccessDescription": "A empresa foi excluída.",
+            "deleteError": "Erro ao excluir empresa",
+            "deleteErrorDescription": "Ocorreu um erro ao excluir a empresa.",
+            "transferSuccess": "Propriedade transferida com sucesso!",
+            "transferSuccessDescription": "A propriedade da empresa foi transferida.",
+            "transferError": "Erro ao transferir propriedade",
+            "transferErrorDescription": "Ocorreu um erro ao transferir a propriedade.",
+            "tokensSuccess": "Tokens do Google atualizados com sucesso!",
+            "tokensSuccessDescription": "Os tokens do Google foram atualizados.",
+            "tokensError": "Erro ao atualizar tokens do Google",
+            "tokensErrorDescription": "Ocorreu um erro ao atualizar os tokens do Google."
+        },
+        "trial": {
+            "title": "Informações do Trial",
+            "subtitle": "Gerencie seu período de teste",
+            "viewTrial": "Ver Trial",
+            "startTrial": "Iniciar Trial",
+            "activeTrial": "Trial Ativo",
+            "expiredTrial": "Trial Expirado",
+            "startTrialTitle": "Iniciar Trial",
+            "activeDescription": "Você está aproveitando seu período de teste gratuito.",
+            "expiredDescription": "Seu período de teste expirou. Faça upgrade para continuar usando.",
+            "canStartDescription": "Você pode iniciar um trial gratuito",
+            "startedAt": "Iniciado em",
+            "expiresAt": "Expira em",
+            "timeRemaining": "Tempo restante",
+            "expired": "Expirado",
+            "days": "dias",
+            "day": "dia",
+            "hours": "horas",
+            "hour": "hora",
+            "minutes": "minutos",
+            "minute": "minuto",
+            "seconds": "segundos",
+            "second": "segundo",
+            "remaining": "restantes",
+            "trialStatus": "Status do Trial",
+            "tokensUsed": "Tokens Usados",
+            "tokensAvailable": "Tokens Disponíveis",
+            "totalScheduling": "Agendamentos Totais",
+            "status": "Status",
+            "understood": "Entendi",
+            "later": "Mais Tarde",
+            "upgrade": "Fazer Upgrade",
+            "starting": "Iniciando...",
+            "startFreeTrial": "Iniciar Trial Grátis",
+            "trialExpiredOn": "Seu trial expirou em",
+            "toContinue": "Para continuar usando todas as funcionalidades, faça upgrade do seu plano.",
+            "trialFeatures": {
+                "title": "Experimente todas as funcionalidades por",
+                "daysFree": "3 dias grátis",
+                "noCommitment": "Sem compromisso, cancele a qualquer momento.",
+                "fullAccess": "Acesso completo a todas as funcionalidades",
+                "support": "Suporte durante o período de teste",
+                "noCard": "Sem cartão de crédito necessário",
+                "cancelAnytime": "Cancele quando quiser"
+            },
+            "blocked": {
+                "title": "Conteúdo Bloqueado",
+                "noTrialDescription": "Você precisa de um trial ativo para acessar esta página. Inicie seu trial gratuito de 3 dias ou faça upgrade do seu plano.",
+                "expiredDescription": "Seu período de teste expirou. Para continuar usando esta funcionalidade, inicie um trial ou faça upgrade do seu plano.",
+                "expiredMessage": "Seu trial expirou. Para continuar usando todas as funcionalidades, escolha um dos planos abaixo.",
+                "trialCardDescription": "Experimente todas as funcionalidades por 3 dias grátis.",
+                "upgradeTitle": "Fazer Upgrade",
+                "upgradeDescription": "Escolha um plano e tenha acesso completo a todas as funcionalidades.",
+                "viewPlans": "Ver Planos",
+                "learnMore": "Saiba mais sobre trials e planos"
+            },
+            "blockPanel": {
+                "title": "Acesso Restrito",
+                "description": "Você precisa de um trial ativo ou um plano pago para acessar este conteúdo.",
+                "expiredMessage": "Seu trial expirou. Inicie um novo trial ou contrate um plano para continuar.",
+                "canStartTitle": "Inicie seu Trial Gratuito",
+                "canStartMessage": "Experimente todas as funcionalidades por 3 dias grátis.",
+                "trialOption": {
+                    "title": "Trial Gratuito",
+                    "description": "3 dias grátis para experimentar"
+                },
+                "planOption": {
+                    "title": "Contratar Plano",
+                    "description": "Acesso completo permanente",
+                    "benefit1": "Acesso ilimitado",
+                    "benefit2": "Todos os recursos",
+                    "benefit3": "Suporte prioritário",
+                    "button": "Ver Planos"
+                },
+                "viewTrialDetails": "Ver detalhes do meu trial"
+            }
+        }
+    }
+}

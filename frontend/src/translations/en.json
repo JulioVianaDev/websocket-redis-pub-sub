@@ -1,0 +1,349 @@
+{
+    "login": {
+        "title": "Login",
+        "description": "Enter your email below to access your account",
+        "success": "Login successful!",
+        "error": "Login failed. Please check your credentials."
+    },
+    "register": {
+        "title": "Create Account",
+        "description": "Fill in the data below to create your account",
+        "success": "Account created successfully!",
+        "error": "Account creation failed. Please try again."
+    },
+    "common": {
+        "welcome": "Welcome",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+    },
+    "sidebar": {
+        "scheduling": "Scheduling",
+        "calendar": "Calendar",
+        "chat": "Chat",
+        "scheduleProfiles": "Schedule Profiles",
+        "reports": "Reports",
+        "appointments": "Appointments",
+        "messages": "Messages",
+        "sellerArea": "Seller Area",
+        "sales": "Sales",
+        "createCoupons": "Create Coupons",
+        "payments": "Payments",
+        "artificialIntelligence": "Artificial Intelligence",
+        "assistants": "Assistants",
+        "tools": "Tools",
+        "enterprise": "Enterprise",
+        "settings": "Settings",
+        "emails": "Emails",
+        "flows": "Flows",
+        "whatsapp": "WhatsApp",
+        "myPayments": "My Payments",
+        "administrative": "Administrative",
+        "logs": "Logs",
+        "dashboard": "Dashboard",
+        "close": "Close",
+        "open": "Open"
+    },
+    "navbar": {
+        "accountSettings": "Account Settings",
+        "notifications": "Notifications",
+        "billing": "Billing",
+        "upgradeToPro": "Upgrade to Pro",
+        "lightMode": "Light Mode",
+        "darkMode": "Dark Mode",
+        "logout": "Log out"
+    },
+    "calendar": {
+        "addEvent": "Add Event",
+        "views": {
+            "agenda": "Agenda",
+            "day": "Day",
+            "week": "Week",
+            "month": "Month",
+            "year": "Year"
+        },
+        "filter": {
+            "clearFilter": "Clear Filter"
+        },
+        "colors": {
+            "blue": "Blue",
+            "green": "Green",
+            "red": "Red",
+            "yellow": "Yellow",
+            "purple": "Purple",
+            "orange": "Orange"
+        },
+        "userSelect": {
+            "selectUser": "Select a user",
+            "all": "All"
+        },
+        "settings": {
+            "title": "Calendar settings",
+            "useDarkMode": "Use dark mode",
+            "showConfirmationDialog": "Show confirmation dialog on event drop",
+            "useDotBadge": "Use dot badge",
+            "use24HourFormat": "Use 24 hour format",
+            "agendaViewGroupBy": "Agenda view group by",
+            "date": "Date",
+            "color": "Color"
+        },
+        "dialog": {
+            "addEvent": {
+                "title": "Add New Event",
+                "description": "Create a new event for your calendar."
+            },
+            "editEvent": {
+                "title": "Edit Event",
+                "description": "Modify your existing event."
+            },
+            "deleteEvent": {
+                "title": "Are you absolutely sure?",
+                "description": "This action cannot be undone. This will permanently delete your event and remove event data from our servers.",
+                "button": "Delete"
+            },
+            "eventDetails": {
+                "responsible": "Responsible",
+                "startDate": "Start Date",
+                "endDate": "End Date",
+                "description": "Description",
+                "at": "at",
+                "edit": "Edit",
+                "delete": "Delete"
+            },
+            "form": {
+                "title": "Title",
+                "titlePlaceholder": "Enter a title",
+                "variant": "Variant",
+                "variantPlaceholder": "Select a variant",
+                "description": "Description",
+                "descriptionPlaceholder": "Enter a description",
+                "cancel": "Cancel",
+                "saveChanges": "Save Changes",
+                "createEvent": "Create Event",
+                "continue": "Continue"
+            }
+        },
+        "toast": {
+            "eventCreated": "Event created successfully",
+            "eventUpdated": "Event updated successfully",
+            "eventDeleted": "Event deleted successfully",
+            "eventDeleteError": "Error deleting event",
+            "eventAddError": "Failed to add event",
+            "eventEditError": "Failed to edit event"
+        },
+        "eventsList": {
+            "eventsOn": "Events on",
+            "more": "more...",
+            "noEvents": "No events for this date.",
+            "events": "events"
+        },
+        "eventMove": {
+            "title": "Confirm Event Move",
+            "description": "Are you sure you want to move",
+            "from": "from",
+            "to": "to",
+            "moveEvent": "Move Event"
+        },
+        "agenda": {
+            "searchPlaceholder": "Type a command or search...",
+            "noResults": "No results found."
+        },
+        "dayView": {
+            "happeningNow": "Happening now",
+            "noCurrentEvents": "No appointments or consultations at the moment"
+        }
+    },
+    "enterprise": {
+        "title": "My Enterprises",
+        "subtitle": "Manage your organizations and teams",
+        "loading": "Loading your enterprises...",
+        "error": "Error loading enterprises. Please try again.",
+        "createButton": "Create Enterprise",
+        "editButton": "Edit",
+        "manageButton": "Manage Enterprise",
+        "members": "members",
+        "calendars": "calendars",
+        "createdAt": "Created at",
+        "pagination": {
+            "previous": "Previous",
+            "next": "Next",
+            "page": "Page",
+            "of": "of"
+        },
+        "onboarding": {
+            "hero": {
+                "title": "Welcome to Enterprise Management",
+                "subtitle": "Create your first enterprise to unlock powerful calendar management, team collaboration, and seamless Google integration."
+            },
+            "features": {
+                "teamCollaboration": {
+                    "title": "Team Collaboration",
+                    "description": "Invite team members, assign roles, and collaborate seamlessly across your organization."
+                },
+                "calendarManagement": {
+                    "title": "Calendar Management",
+                    "description": "Create, manage, and share calendars with your team. Sync with Google Calendar effortlessly."
+                },
+                "googleIntegration": {
+                    "title": "Google Integration",
+                    "description": "Seamlessly connect with Google Workspace. Import and sync calendars automatically."
+                },
+                "enterpriseSecurity": {
+                    "title": "Enterprise Security",
+                    "description": "Role-based access control, secure authentication, and data protection for your organization."
+                },
+                "lightningFast": {
+                    "title": "Lightning Fast",
+                    "description": "Real-time updates, instant synchronization, and blazing-fast performance for all your needs."
+                },
+                "scaleWithEase": {
+                    "title": "Scale with Ease",
+                    "description": "From small teams to large organizations. Our platform grows with your business needs."
+                }
+            },
+            "benefits": {
+                "title": "Why Create an Enterprise?",
+                "saveTime": {
+                    "title": "Save Time",
+                    "description": "Automate calendar management and reduce scheduling conflicts by up to 80%."
+                },
+                "betterCollaboration": {
+                    "title": "Better Collaboration",
+                    "description": "Keep everyone on the same page with shared calendars and real-time updates."
+                },
+                "enterpriseSecurity": {
+                    "title": "Enterprise-Grade Security",
+                    "description": "Your data is protected with industry-standard security measures and encryption."
+                },
+                "workFromAnywhere": {
+                    "title": "Work from Anywhere",
+                    "description": "Access your calendars and team from any device, anywhere in the world."
+                }
+            }
+        },
+        "dialog": {
+            "create": {
+                "title": "Create New Enterprise",
+                "description": "Set up your organization to start managing calendars and teams.",
+                "imageLabel": "Enterprise Image",
+                "nameLabel": "Enterprise Name",
+                "namePlaceholder": "Acme Corporation",
+                "slugLabel": "Slug (URL)",
+                "slugPlaceholder": "acme-corp",
+                "slugHelp": "This will be used in your enterprise URL",
+                "emailLabel": "Email",
+                "emailPlaceholder": "contact@acme.com",
+                "phoneLabel": "Phone",
+                "phonePlaceholder": "+1 (555) 000-0000",
+                "cnpjLabel": "CNPJ (Optional)",
+                "cnpjPlaceholder": "00.000.000/0000-00",
+                "cancelButton": "Cancel",
+                "createButton": "Create Enterprise",
+                "creatingButton": "Creating..."
+            },
+            "edit": {
+                "title": "Edit enterprise",
+                "description": "Update your company information."
+            }
+        },
+        "toast": {
+            "createSuccess": "Enterprise created successfully!",
+            "createSuccessDescription": "{name} has been created.",
+            "createError": "Error creating enterprise",
+            "createErrorDescription": "There was an error creating the enterprise.",
+            "updateSuccess": "Enterprise updated successfully!",
+            "updateSuccessDescription": "{name} has been updated.",
+            "updateError": "Error updating enterprise",
+            "updateErrorDescription": "There was an error updating the enterprise.",
+            "deleteSuccess": "Enterprise deleted successfully!",
+            "deleteSuccessDescription": "The enterprise has been deleted.",
+            "deleteError": "Error deleting enterprise",
+            "deleteErrorDescription": "There was an error deleting the enterprise.",
+            "transferSuccess": "Ownership transferred successfully!",
+            "transferSuccessDescription": "The enterprise ownership has been transferred.",
+            "transferError": "Error transferring ownership",
+            "transferErrorDescription": "There was an error transferring the ownership.",
+            "tokensSuccess": "Google tokens updated successfully!",
+            "tokensSuccessDescription": "The Google tokens have been updated.",
+            "tokensError": "Error updating Google tokens",
+            "tokensErrorDescription": "There was an error updating the Google tokens."
+        },
+        "trial": {
+            "title": "Trial Information",
+            "subtitle": "Manage your trial period",
+            "viewTrial": "View Trial",
+            "startTrial": "Start Trial",
+            "activeTrial": "Active Trial",
+            "expiredTrial": "Expired Trial",
+            "startTrialTitle": "Start Trial",
+            "activeDescription": "You are enjoying your free trial period.",
+            "expiredDescription": "Your trial period has expired. Upgrade to continue using.",
+            "canStartDescription": "You can start a free trial",
+            "startedAt": "Started on",
+            "expiresAt": "Expires on",
+            "timeRemaining": "Time remaining",
+            "expired": "Expired",
+            "days": "days",
+            "day": "day",
+            "hours": "hours",
+            "hour": "hour",
+            "minutes": "minutes",
+            "minute": "minute",
+            "seconds": "seconds",
+            "second": "second",
+            "remaining": "remaining",
+            "trialStatus": "Trial Status",
+            "tokensUsed": "Tokens Used",
+            "tokensAvailable": "Tokens Available",
+            "totalScheduling": "Total Scheduling",
+            "status": "Status",
+            "understood": "Got it",
+            "later": "Later",
+            "upgrade": "Upgrade",
+            "starting": "Starting...",
+            "startFreeTrial": "Start Free Trial",
+            "trialExpiredOn": "Your trial expired on",
+            "toContinue": "To continue using all features, upgrade your plan.",
+            "trialFeatures": {
+                "title": "Try all features for",
+                "daysFree": "3 days free",
+                "noCommitment": "No commitment, cancel anytime.",
+                "fullAccess": "Full access to all features",
+                "support": "Support during trial period",
+                "noCard": "No credit card required",
+                "cancelAnytime": "Cancel anytime"
+            },
+            "blocked": {
+                "title": "Content Blocked",
+                "noTrialDescription": "You need an active trial to access this page. Start your free 3-day trial or upgrade your plan.",
+                "expiredDescription": "Your trial period has expired. To continue using this feature, start a trial or upgrade your plan.",
+                "expiredMessage": "Your trial has expired. To continue using all features, choose one of the plans below.",
+                "trialCardDescription": "Try all features for 3 days free.",
+                "upgradeTitle": "Upgrade",
+                "upgradeDescription": "Choose a plan and get full access to all features.",
+                "viewPlans": "View Plans",
+                "learnMore": "Learn more about trials and plans"
+            },
+            "blockPanel": {
+                "title": "Restricted Access",
+                "description": "You need an active trial or a paid plan to access this content.",
+                "expiredMessage": "Your trial has expired. Start a new trial or subscribe to a plan to continue.",
+                "canStartTitle": "Start Your Free Trial",
+                "canStartMessage": "Try all features for 3 days free.",
+                "trialOption": {
+                    "title": "Free Trial",
+                    "description": "3 days free to try"
+                },
+                "planOption": {
+                    "title": "Subscribe to a Plan",
+                    "description": "Full permanent access",
+                    "benefit1": "Unlimited access",
+                    "benefit2": "All features",
+                    "benefit3": "Priority support",
+                    "button": "View Plans"
+                },
+                "viewTrialDetails": "View my trial details"
+            }
+        }
+    }
+}
