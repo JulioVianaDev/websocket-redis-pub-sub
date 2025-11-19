@@ -52,7 +52,6 @@ function Root() {
 
     // All hooks must be called at the top level, before any conditional returns
     useGetUserById(userAuth?.id);
-    useSocketNest();
 
     const hideLayout = matches.some(
         (match) => match.context?.hideLayout === true,
@@ -69,19 +68,17 @@ function Root() {
     }
 
     return (
-            <SidebarProvider>
-                <AppSidebar />
-                <main className="w-full min-h-100vh flex justify-between flex-col">
-                    <div>
-                        <Navbar />
-                        <Outlet />
-                    </div>
-                    <footer className="h-16 mt-6 w-full border-t-2 border-primary flex justify-center items-center">
-                        <p>
-                            &copy; 2025 Ws System
-                        </p>
-                    </footer>
-                </main>
-            </SidebarProvider>
+        <SidebarProvider>
+            <AppSidebar />
+            <main className="w-full min-h-100vh flex justify-between flex-col">
+                <div className="h-full relative">
+                    <Navbar />
+                    <Outlet />
+                </div>
+                <footer className="h-16 mt-6 w-full border-t-2 border-primary flex justify-center items-center">
+                    <p>&copy; 2025 Ws System</p>
+                </footer>
+            </main>
+        </SidebarProvider>
     );
 }

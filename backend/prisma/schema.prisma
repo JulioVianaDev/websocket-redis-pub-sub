@@ -24,6 +24,9 @@ model User {
   updatedAt DateTime @updatedAt
   deletedAt DateTime?
 
+  chatMembers ChatMember[]
+  messages    Message[]
+
   @@map("users")
   @@index([email])
 }
@@ -51,4 +54,55 @@ model File {
 enum Module {
   USER
   POSTS
+}
+
+/// Chat room for group conversations
+model Chat {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  messages  Message[]
+  members   ChatMember[]
+
+  @@map("chats")
+  @@index([name])
+}
+
+/// Many-to-many relationship between users and chats
+model ChatMember {
+  id        String   @id @default(uuid()) @db.Uuid
+  chatId    String   @db.Uuid
+  userId    String   @db.Uuid
+  createdAt DateTime @default(now())
+  deletedAt DateTime?
+
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("chat_members")
+  @@unique([chatId, userId])
+  @@index([chatId])
+  @@index([userId])
+}
+
+/// Messages in a chat
+model Message {
+  id        String   @id @default(uuid()) @db.Uuid
+  chatId    String   @db.Uuid
+  userId    String   @db.Uuid
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+  @@index([chatId])
+  @@index([userId])
+  @@index([createdAt])
 }

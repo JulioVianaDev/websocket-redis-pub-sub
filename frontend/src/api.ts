@@ -12,4 +12,11 @@ export const API_ROUTES = {
         GET_BY_ID: (id: string) => `/users/${id}`,
         RESET_PASSWORD: (id: string) => `/users/reset-password/${id}`,
     },
+    CHATS: {
+        GET: "/chats",
+        GET_BY_ID: (id: string) => `/chats/${id}`,
+        CREATE: "/chats",
+        GET_MESSAGES: (id: string) => `/chats/${id}/messages`,
+        CREATE_MESSAGE: (id: string) => `/chats/${id}/messages`,
+    },
 };

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useTranslation } from "@/contexts/TranslationsContext";
 
 export const Route = createFileRoute("/inicio/")({
     component: Inicio,
@@ -10,5 +11,6 @@ export const Route = createFileRoute("/inicio/")({
 });
 
 function Inicio() {
-    return <div>Inicio</div>;
+    const { t } = useTranslation();
+    return <div>{t("inicio.title")}</div>;
 }

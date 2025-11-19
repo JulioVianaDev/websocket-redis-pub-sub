@@ -3,13 +3,48 @@
         "title": "Login",
         "description": "Enter your email below to access your account",
         "success": "Login successful!",
-        "error": "Login failed. Please check your credentials."
+        "error": "Login failed. Please check your credentials.",
+        "form": {
+            "email": "Email",
+            "emailPlaceholder": "your.email@example.com",
+            "password": "Password",
+            "passwordPlaceholder": "Your password",
+            "button": "Log in",
+            "buttonLoading": "Logging in...",
+            "noAccount": "Don't have an account?",
+            "createAccount": "Create account here"
+        },
+        "validation": {
+            "emailRequired": "Please enter a valid email address.",
+            "passwordMin": "Password must be at least 6 characters."
+        }
     },
     "register": {
         "title": "Create Account",
         "description": "Fill in the data below to create your account",
         "success": "Account created successfully!",
-        "error": "Account creation failed. Please try again."
+        "error": "Account creation failed. Please try again.",
+        "form": {
+            "profilePhoto": "Profile Photo (Optional)",
+            "fullName": "Full Name",
+            "fullNamePlaceholder": "Your full name",
+            "email": "Email",
+            "emailPlaceholder": "your.email@example.com",
+            "password": "Password",
+            "passwordPlaceholder": "Minimum 6 characters",
+            "confirmPassword": "Confirm Password",
+            "confirmPasswordPlaceholder": "Enter password again",
+            "button": "Create Account",
+            "buttonLoading": "Creating account...",
+            "hasAccount": "Already have an account?",
+            "loginHere": "Log in here"
+        },
+        "validation": {
+            "nameMin": "Name must be at least 2 characters.",
+            "emailRequired": "Please enter a valid email address.",
+            "passwordMin": "Password must be at least 6 characters.",
+            "passwordsMatch": "Passwords do not match."
+        }
     },
     "common": {
         "welcome": "Welcome",
@@ -152,6 +187,27 @@
             "happeningNow": "Happening now",
             "noCurrentEvents": "No appointments or consultations at the moment"
         }
+    },
+    "chat": {
+        "index": {
+            "title": "Select a chat",
+            "description": "Choose a chat from the sidebar to start messaging"
+        },
+        "detail": {
+            "loading": "Loading chat...",
+            "notFound": "Chat not found",
+            "noMessages": "No messages yet. Start the conversation!",
+            "inputPlaceholder": "Type a message...",
+            "unknownUser": "Unknown"
+        },
+        "list": {
+            "createPlaceholder": "Create new chat...",
+            "empty": "No chats yet. Create one to get started!"
+        }
+    },
+    "inicio": {
+        "title": "Home",
+        "dashboard": "Dashboard"
     },
     "enterprise": {
         "title": "My Enterprises",

@@ -27,20 +27,22 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "@/contexts/TranslationsContext";
 
-const loginSchema = z.object({
-    email: z.string().email("Por favor, insira um e-mail válido."),
-    password: z
-        .string()
-        .min(6, "A senha deve ter pelo menos 6 caracteres."),
-});
+const loginSchema = (t: (key: string) => string) =>
+    z.object({
+        email: z.string().email(t("login.validation.emailRequired")),
+        password: z
+            .string()
+            .min(6, t("login.validation.passwordMin")),
+    });
 
 export function LoginForm() {
     const { setUserAuth } = useUserStore();
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
     const { t } = useTranslation();
-    const form = useForm<z.infer<typeof loginSchema>>({
-        resolver: zodResolver(loginSchema),
+    const schema = loginSchema(t);
+    const form = useForm<z.infer<typeof schema>>({
+        resolver: zodResolver(schema),
         defaultValues: {
             email: "",
             password: "",
@@ -75,7 +77,9 @@ export function LoginForm() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle className="text-2xl">{t("login.title")}</CardTitle>
+                <CardTitle className="text-2xl">
+                    {t("login.title")}
+                </CardTitle>
                 <CardDescription>
                     {t("login.description")}
                 </CardDescription>
@@ -91,10 +95,14 @@ export function LoginForm() {
                             name="email"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>E-mail</FormLabel>
+                                    <FormLabel>
+                                        {t("login.form.email")}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder="seuemail@exemplo.com"
+                                            placeholder={t(
+                                                "login.form.emailPlaceholder",
+                                            )}
                                             {...field}
                                         />
                                     </FormControl>
@@ -107,11 +115,15 @@ export function LoginForm() {
                             name="password"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Senha</FormLabel>
+                                    <FormLabel>
+                                        {t("login.form.password")}
+                                    </FormLabel>
                                     <FormControl>
                                         <Input
                                             type="password"
-                                            placeholder="Sua senha"
+                                            placeholder={t(
+                                                "login.form.passwordPlaceholder",
+                                            )}
                                             {...field}
                                         />
                                     </FormControl>
@@ -124,20 +136,21 @@ export function LoginForm() {
                             className="w-full"
                             disabled={isLoading}
                         >
-                            {isLoading ? "Entrando..." : "Entrar"}
+                            {isLoading
+                                ? t("login.form.buttonLoading")
+                                : t("login.form.button")}
                         </Button>
                     </form>
                 </Form>
 
-
                 <div className="mt-6 text-center text-sm">
-                    Não tem uma conta?{" "}
+                    {t("login.form.noAccount")}{" "}
                     <button
                         type="button"
                         onClick={() => navigate({ to: "/register" })}
                         className="text-blue-600 hover:text-blue-800 underline underline-offset-4"
                     >
-                        Criar conta aqui
+                        {t("login.form.createAccount")}
                     </button>
                 </div>
             </CardContent>

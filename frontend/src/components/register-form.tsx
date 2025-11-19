@@ -27,17 +27,22 @@ import { FileUpload, FileUploadRef } from "@/components/file-upload";
 import { useUserStore } from "@/zustand/user.store";
 import { useTranslation } from "@/contexts/TranslationsContext";
 
-const registerSchema = z.object({
-    name: z.string().min(2, "O nome deve ter pelo menos 2 caracteres."),
-    email: z.string().email("Por favor, insira um e-mail válido."),
-    password: z
-        .string()
-        .min(6, "A senha deve ter pelo menos 6 caracteres."),
-    confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não coincidem.",
-    path: ["confirmPassword"],
-});
+const registerSchema = (t: (key: string) => string) =>
+    z
+        .object({
+            name: z.string().min(2, t("register.validation.nameMin")),
+            email: z
+                .string()
+                .email(t("register.validation.emailRequired")),
+            password: z
+                .string()
+                .min(6, t("register.validation.passwordMin")),
+            confirmPassword: z.string(),
+        })
+        .refine((data) => data.password === data.confirmPassword, {
+            message: t("register.validation.passwordsMatch"),
+            path: ["confirmPassword"],
+        });
 
 export function RegisterForm() {
     const navigate = useNavigate();
@@ -45,8 +50,9 @@ export function RegisterForm() {
     const [isLoading, setIsLoading] = useState(false);
     const fileUploadRef = useRef<FileUploadRef>(null);
     const { t } = useTranslation();
-    const form = useForm<z.infer<typeof registerSchema>>({
-        resolver: zodResolver(registerSchema),
+    const schema = registerSchema(t);
+    const form = useForm<z.infer<typeof schema>>({
+        resolver: zodResolver(schema),
         defaultValues: {
             name: "",
             email: "",
@@ -55,32 +61,32 @@ export function RegisterForm() {
         },
     });
 
-    const onSubmit = async (data: z.infer<typeof registerSchema>) => {
+    const onSubmit = async (data: z.infer<typeof schema>) => {
         setIsLoading(true);
         try {
             const { confirmPassword, ...userData } = data;
-            const file = fileUploadRef.current?.getFile() || undefined;
-            
+            const file =
+                fileUploadRef.current?.getFile() || undefined;
+
             const registerData: CreateUserBodyRequest = {
                 ...userData,
                 file,
             };
 
             const response = await registerUserAction(registerData);
-            
+
             const authUser = {
                 id: response.id,
                 token: response.token,
                 user: response.user,
             };
-            
+
             setUserAuth(authUser);
             toast.success(t("register.success"));
             navigate({ to: "/inicio" });
         } catch (error: any) {
             toast.error(
-                error.response?.data?.message || 
-                t("register.error")
+                error.response?.data?.message || t("register.error"),
             );
         } finally {
             setIsLoading(false);
@@ -91,7 +97,7 @@ export function RegisterForm() {
         <Card>
             <CardHeader>
                 <CardTitle className="text-2xl">
-                        {t("register.title")}
+                    {t("register.title")}
                 </CardTitle>
                 <CardDescription>
                     {t("register.description")}
@@ -106,7 +112,7 @@ export function RegisterForm() {
                         <div className="grid grid-cols-2 gap-4">
                             <FormItem>
                                 <FormLabel>
-                                    Foto de Perfil (Opcional)
+                                    {t("register.form.profilePhoto")}
                                 </FormLabel>
                                 <FormControl>
                                     <FileUpload
@@ -126,11 +132,15 @@ export function RegisterForm() {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel>
-                                                Nome Completo
+                                                {t(
+                                                    "register.form.fullName",
+                                                )}
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
-                                                    placeholder="Seu nome completo"
+                                                    placeholder={t(
+                                                        "register.form.fullNamePlaceholder",
+                                                    )}
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -145,12 +155,16 @@ export function RegisterForm() {
                                     render={({ field }) => (
                                         <FormItem>
                                             <FormLabel>
-                                                E-mail
+                                                {t(
+                                                    "register.form.email",
+                                                )}
                                             </FormLabel>
                                             <FormControl>
                                                 <Input
                                                     type="email"
-                                                    placeholder="seuemail@exemplo.com"
+                                                    placeholder={t(
+                                                        "register.form.emailPlaceholder",
+                                                    )}
                                                     {...field}
                                                 />
                                             </FormControl>
@@ -167,11 +181,17 @@ export function RegisterForm() {
                                 name="password"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Senha</FormLabel>
+                                        <FormLabel>
+                                            {t(
+                                                "register.form.password",
+                                            )}
+                                        </FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="password"
-                                                placeholder="Mínimo 6 caracteres"
+                                                placeholder={t(
+                                                    "register.form.passwordPlaceholder",
+                                                )}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -186,12 +206,16 @@ export function RegisterForm() {
                                 render={({ field }) => (
                                     <FormItem>
                                         <FormLabel>
-                                            Confirmar Senha
+                                            {t(
+                                                "register.form.confirmPassword",
+                                            )}
                                         </FormLabel>
                                         <FormControl>
                                             <Input
                                                 type="password"
-                                                placeholder="Digite a senha novamente"
+                                                placeholder={t(
+                                                    "register.form.confirmPasswordPlaceholder",
+                                                )}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -206,19 +230,19 @@ export function RegisterForm() {
                             disabled={isLoading}
                         >
                             {isLoading
-                                ? "Criando conta..."
-                                : "Criar Conta"}
+                                ? t("register.form.buttonLoading")
+                                : t("register.form.button")}
                         </Button>
                     </form>
                 </Form>
                 <div className="mt-4 text-center text-sm">
-                    Já tem uma conta?{" "}
+                    {t("register.form.hasAccount")}{" "}
                     <button
                         type="button"
                         onClick={() => navigate({ to: "/login" })}
                         className="text-blue-600 hover:text-blue-800 underline underline-offset-4"
                     >
-                        Faça login aqui
+                        {t("register.form.loginHere")}
                     </button>
                 </div>
             </CardContent>

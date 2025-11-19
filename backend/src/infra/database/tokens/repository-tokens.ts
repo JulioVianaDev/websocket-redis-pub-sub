@@ -8,6 +8,9 @@ export const REPOSITORY_TOKENS = {
 
   // File
   FILE_REPOSITORY: Symbol('FILE_REPOSITORY'),
+
+  // Chat
+  CHAT_REPOSITORY: Symbol('CHAT_REPOSITORY'),
 } as const;
 
 export type RepositoryTokens =

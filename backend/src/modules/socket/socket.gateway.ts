@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import {
   OnGatewayConnection,
+  OnGatewayDisconnect,
   OnGatewayInit,
+  SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
@@ -9,6 +11,7 @@ import { Server, Socket } from 'socket.io';
 import { RedisIoAdapter } from './socket.io.adapter';
 import { AuthService } from '../auth/auth.service';
 import { UserService } from '../user/services/user.service';
+import { ChatService } from '../chat/services/chat.service';
 
 @WebSocketGateway({
   cors: {
@@ -17,7 +20,7 @@ import { UserService } from '../user/services/user.service';
 })
 @Injectable()
 export class SocketGateway
-  implements OnGatewayInit, OnGatewayConnection
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {
   @WebSocketServer()
   server: Server;
@@ -25,6 +28,7 @@ export class SocketGateway
     private redisAdapter: RedisIoAdapter,
     private authService: AuthService,
     private userService: UserService,
+    private chatService: ChatService,
   ) {}
 
   private users: {
@@ -125,12 +129,16 @@ export class SocketGateway
 
       client.setMaxListeners(Infinity);
       client.join('general');
+      client.join(`user:${userId}`);
       this.users.push({
         sessionId: client.id,
         user: {
           id: userId,
         },
       });
+
+      // Set up chat event handlers for this client
+      this.setupChatHandlers(client, userId);
     } catch (error) {
       console.error(
         '❌ Error during socket connection:',
@@ -139,6 +147,49 @@ export class SocketGateway
       client.emit('error', { message: 'Connection error' });
       client.disconnect(true);
     }
+  }
+
+  private setupChatHandlers(client: Socket, userId: string) {
+    // Handle chat creation
+    client.on('chat:create', async (data: { name: string }) => {
+      try {
+        const chat = await this.chatService.createChat(
+          { name: data.name },
+          userId,
+        );
+        
+        // Get chat with latest message
+        const chatWithDetails = await this.chatService.getChatById(chat.id);
+        
+        // Emit to all clients
+        this.server.to('general').emit('chat:created', chatWithDetails);
+      } catch (error) {
+        console.error('Error creating chat:', error);
+        client.emit('error', { message: 'Failed to create chat' });
+      }
+    });
+
+    // Handle message sending
+    client.on('message:send', async (data: { chatId: string; content: string }) => {
+      try {
+        const message = await this.chatService.createMessage(
+          { chatId: data.chatId, content: data.content },
+          userId,
+        );
+
+        // Get updated chat with latest message
+        const chat = await this.chatService.getChatById(data.chatId);
+
+        // Emit message to all clients in the chat room
+        this.server.to('general').emit('message:received', message);
+        
+        // Emit chat update with latest message
+        this.server.to('general').emit('chat:updated', chat);
+      } catch (error) {
+        console.error('Error sending message:', error);
+        client.emit('error', { message: 'Failed to send message' });
+      }
+    });
   }
 
   private async ensureServerInitialized() {
@@ -156,6 +207,9 @@ export class SocketGateway
     const disconnectedUser = this.users.find(
       (user) => user.sessionId === client.id,
     );
+    if (disconnectedUser) {
+      client.leave(`user:${disconnectedUser.user.id}`);
+    }
     this.users = this.users.filter(
       (user) => user.sessionId !== client.id,
     );

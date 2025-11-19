@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './modules/user/user.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { ChatModule } from './modules/chat/chat.module';
 import { ConfigModule } from '@nestjs/config';
 import { FastifyMulterModule } from '@nest-lab/fastify-multer';
 import { configuration } from 'src/config/config';
@@ -28,6 +29,7 @@ import { StorageModule } from './infra/storage/storage.module';
     CommonModule,
     UserModule,
     AuthModule,
+    ChatModule,
     RedisIoAdapter,
     FastifyMulterModule,
     StorageModule,

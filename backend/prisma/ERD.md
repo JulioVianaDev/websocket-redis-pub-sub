@@ -30,6 +30,33 @@ erDiagram
   Boolean isReceived
   String type
 }
+"chats" {
+  String id PK
+  String name
+  DateTime createdAt
+  DateTime updatedAt
+  DateTime deletedAt "nullable"
+}
+"chat_members" {
+  String id PK
+  String chatId FK
+  String userId FK
+  DateTime createdAt
+  DateTime deletedAt "nullable"
+}
+"messages" {
+  String id PK
+  String chatId FK
+  String userId FK
+  String content
+  DateTime createdAt
+  DateTime updatedAt
+  DateTime deletedAt "nullable"
+}
+"chat_members" }o--|| "chats" : chat
+"chat_members" }o--|| "users" : user
+"messages" }o--|| "chats" : chat
+"messages" }o--|| "users" : user
 ```
 
 ### `users`
@@ -60,3 +87,35 @@ Usuário do sistema - pode estar em múltiplas empresas
   - `userId`: 
   - `isReceived`: 
   - `type`: 
+
+### `chats`
+Chat room for group conversations
+
+**Properties**
+  - `id`: 
+  - `name`: 
+  - `createdAt`: 
+  - `updatedAt`: 
+  - `deletedAt`: 
+
+### `chat_members`
+Many-to-many relationship between users and chats
+
+**Properties**
+  - `id`: 
+  - `chatId`: 
+  - `userId`: 
+  - `createdAt`: 
+  - `deletedAt`: 
+
+### `messages`
+Messages in a chat
+
+**Properties**
+  - `id`: 
+  - `chatId`: 
+  - `userId`: 
+  - `content`: 
+  - `createdAt`: 
+  - `updatedAt`: 
+  - `deletedAt`: 

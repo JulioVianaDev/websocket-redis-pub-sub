@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './pages/__root'
 import { Route as RegisterIndexRouteImport } from './pages/register/index'
 import { Route as LoginIndexRouteImport } from './pages/login/index'
 import { Route as InicioIndexRouteImport } from './pages/inicio/index'
+import { Route as ChatIndexRouteImport } from './pages/chat/index'
+import { Route as ChatChatIdRouteImport } from './pages/chat/$chatId'
 
 const RegisterIndexRoute = RegisterIndexRouteImport.update({
   id: '/register/',
@@ -28,32 +30,56 @@ const InicioIndexRoute = InicioIndexRouteImport.update({
   path: '/inicio/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatIndexRoute = ChatIndexRouteImport.update({
+  id: '/chat/',
+  path: '/chat/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatChatIdRoute = ChatChatIdRouteImport.update({
+  id: '/chat/$chatId',
+  path: '/chat/$chatId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/chat/$chatId': typeof ChatChatIdRoute
+  '/chat': typeof ChatIndexRoute
   '/inicio': typeof InicioIndexRoute
   '/login': typeof LoginIndexRoute
   '/register': typeof RegisterIndexRoute
 }
 export interface FileRoutesByTo {
+  '/chat/$chatId': typeof ChatChatIdRoute
+  '/chat': typeof ChatIndexRoute
   '/inicio': typeof InicioIndexRoute
   '/login': typeof LoginIndexRoute
   '/register': typeof RegisterIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/chat/$chatId': typeof ChatChatIdRoute
+  '/chat/': typeof ChatIndexRoute
   '/inicio/': typeof InicioIndexRoute
   '/login/': typeof LoginIndexRoute
   '/register/': typeof RegisterIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/inicio' | '/login' | '/register'
+  fullPaths: '/chat/$chatId' | '/chat' | '/inicio' | '/login' | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/inicio' | '/login' | '/register'
-  id: '__root__' | '/inicio/' | '/login/' | '/register/'
+  to: '/chat/$chatId' | '/chat' | '/inicio' | '/login' | '/register'
+  id:
+    | '__root__'
+    | '/chat/$chatId'
+    | '/chat/'
+    | '/inicio/'
+    | '/login/'
+    | '/register/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  ChatChatIdRoute: typeof ChatChatIdRoute
+  ChatIndexRoute: typeof ChatIndexRoute
   InicioIndexRoute: typeof InicioIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
   RegisterIndexRoute: typeof RegisterIndexRoute
@@ -82,10 +108,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InicioIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chat/': {
+      id: '/chat/'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat/$chatId': {
+      id: '/chat/$chatId'
+      path: '/chat/$chatId'
+      fullPath: '/chat/$chatId'
+      preLoaderRoute: typeof ChatChatIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
+  ChatChatIdRoute: ChatChatIdRoute,
+  ChatIndexRoute: ChatIndexRoute,
   InicioIndexRoute: InicioIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
   RegisterIndexRoute: RegisterIndexRoute,

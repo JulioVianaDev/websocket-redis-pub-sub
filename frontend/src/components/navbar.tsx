@@ -18,16 +18,20 @@ import {
     Moon,
     Sun,
 } from "lucide-react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useLocation } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useTranslation } from "@/contexts/TranslationsContext";
+import { getChatByIdAction } from "@/hooks/action/chat/chat.action";
+import { IChatWithLatestMessage } from "@global-types/chat";
 
 export default function Navbar() {
     const { t } = useTranslation();
     const { userAuth, setUserAuth, user } = useUserStore();
+    const location = useLocation();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const [currentChat, setCurrentChat] = useState<IChatWithLatestMessage | null>(null);
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -47,6 +51,19 @@ export default function Navbar() {
         };
     }, [dropdownRef]);
 
+    // Load chat name when on chat page
+    useEffect(() => {
+        const chatIdMatch = location.pathname.match(/^\/chat\/([^/]+)$/);
+        if (chatIdMatch) {
+            const chatId = chatIdMatch[1];
+            getChatByIdAction(chatId)
+                .then((chat) => setCurrentChat(chat))
+                .catch(() => setCurrentChat(null));
+        } else {
+            setCurrentChat(null);
+        }
+    }, [location.pathname]);
+
     if (!userAuth) return null;
 
     const { theme, setTheme } = useTheme();
@@ -64,10 +81,17 @@ export default function Navbar() {
     };
     return (
         <header
-            className={`sticky top-0 z-100 flex justify-end h-20 w-full items-center px-4 md:px-6 border-b-2 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 ${theme === "dark" ? "border-secondary-foreground" : "border-primary"}`}
+            className={`sticky top-0 z-100 flex justify-between h-20 w-full items-center px-4 md:px-6 border-b-2 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 ${theme === "dark" ? "border-secondary-foreground" : "border-primary"}`}
         >
-            <LanguageSwitcher />
             <div className="flex items-center gap-4">
+                {currentChat && (
+                    <div className="flex items-center gap-2">
+                        <h1 className="text-xl font-semibold">{currentChat.name}</h1>
+                    </div>
+                )}
+            </div>
+            <div className="flex items-center gap-4">
+                <LanguageSwitcher />
                 <div
                     className="relative"
                     ref={dropdownRef}

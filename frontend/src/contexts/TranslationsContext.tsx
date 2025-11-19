@@ -77,7 +77,7 @@ export const createTranslation = (language: Language) => {
 export const TranslationProvider: React.FC<{
     children: React.ReactNode;
 }> = ({ children }) => {
-    const [language, setLanguage] = useState<Language>("pt-BR");
+    const [language, setLanguage] = useState<Language>("en-US");
 
     useEffect(() => {
         // Get language from localStorage or browser's language

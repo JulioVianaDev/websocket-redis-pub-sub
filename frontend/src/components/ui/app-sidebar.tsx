@@ -41,6 +41,7 @@ import {
     SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { NavMain } from "../nav-main";
+import { ChatList } from "@/components/chat-list";
 
 // Add role permissions to navigation items
 const getNavigationData = (t: (key: string) => string) => ({
@@ -73,26 +74,10 @@ const getNavigationData = (t: (key: string) => string) => ({
         // },
         {
             title: t("sidebar.chat"),
-            url: "#",
+            url: "/chat",
             icon: MessageCircle,
             allowedRoles: ["ADMIN", "USER"] as RoleType[],
-            items: [
-                {
-                    title: t("sidebar.calendar"),
-                    url: "/calendar",
-                    allowedRoles: ["ADMIN", "USER"] as RoleType[],
-                },
-                {
-                    title: t("sidebar.chat"),
-                    url: "/chat",
-                    allowedRoles: ["ADMIN", "USER"] as RoleType[],
-                },
-                {
-                    title: t("sidebar.scheduleProfiles"),
-                    url: "/schedules",
-                    allowedRoles: ["ADMIN", "USER"] as RoleType[],
-                },
-            ],
+            items: [],
         },
     ],
     projects: [
@@ -105,11 +90,8 @@ const getNavigationData = (t: (key: string) => string) => ({
     ],
 });
 
-
-const filterNavItems = (
-    items: any[],
-) => {
-    return items
+const filterNavItems = (items: any[]) => {
+    return items;
 };
 
 export function AppSidebar({
@@ -124,12 +106,12 @@ export function AppSidebar({
     const data = React.useMemo(() => getNavigationData(t), [t]);
 
     const filteredNavMain = React.useMemo(() => {
-        return filterNavItems(data.navMain, );
-    }, [data.navMain, ]);
+        return filterNavItems(data.navMain);
+    }, [data.navMain]);
 
     const filteredProjects = React.useMemo(() => {
-        return filterNavItems(data.projects, );
-    }, [data.projects, ]);
+        return filterNavItems(data.projects);
+    }, [data.projects]);
 
     return (
         <div className="relative">
@@ -146,7 +128,12 @@ export function AppSidebar({
                 </SidebarHeader>
                 */}
                 <SidebarContent>
-                    <NavMain items={filteredNavMain} />
+                    <SidebarGroup className="flex-1 flex flex-col min-h-0">
+                        <SidebarGroupLabel>Chats</SidebarGroupLabel>
+                        <SidebarGroupContent className="flex-1 min-h-0">
+                            <ChatList />
+                        </SidebarGroupContent>
+                    </SidebarGroup>
                     {/* <NavProjects projects={filteredProjects} /> */}
                     {/* <SidebarGroup className="px-1">
                         {isCalendarPage ? <SidebarCalendar /> : null}

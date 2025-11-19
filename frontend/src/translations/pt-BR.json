@@ -1,13 +1,50 @@
 {
     "login": {
+        "title": "Login",
+        "description": "Digite seu e-mail abaixo para acessar sua conta",
         "success": "Login realizado com sucesso!",
-        "error": "Erro ao fazer login. Verifique suas credenciais."
+        "error": "Erro ao fazer login. Verifique suas credenciais.",
+        "form": {
+            "email": "E-mail",
+            "emailPlaceholder": "seuemail@exemplo.com",
+            "password": "Senha",
+            "passwordPlaceholder": "Sua senha",
+            "button": "Entrar",
+            "buttonLoading": "Entrando...",
+            "noAccount": "Não tem uma conta?",
+            "createAccount": "Criar conta aqui"
+        },
+        "validation": {
+            "emailRequired": "Por favor, insira um e-mail válido.",
+            "passwordMin": "A senha deve ter pelo menos 6 caracteres."
+        }
     },
     "register": {
         "title": "Criar Conta",
         "description": "Preencha os dados abaixo para criar sua conta",
         "success": "Conta criada com sucesso!",
-        "error": "Erro ao criar conta. Tente novamente."
+        "error": "Erro ao criar conta. Tente novamente.",
+        "form": {
+            "profilePhoto": "Foto de Perfil (Opcional)",
+            "fullName": "Nome Completo",
+            "fullNamePlaceholder": "Seu nome completo",
+            "email": "E-mail",
+            "emailPlaceholder": "seuemail@exemplo.com",
+            "password": "Senha",
+            "passwordPlaceholder": "Mínimo 6 caracteres",
+            "confirmPassword": "Confirmar Senha",
+            "confirmPasswordPlaceholder": "Digite a senha novamente",
+            "button": "Criar Conta",
+            "buttonLoading": "Criando conta...",
+            "hasAccount": "Já tem uma conta?",
+            "loginHere": "Faça login aqui"
+        },
+        "validation": {
+            "nameMin": "O nome deve ter pelo menos 2 caracteres.",
+            "emailRequired": "Por favor, insira um e-mail válido.",
+            "passwordMin": "A senha deve ter pelo menos 6 caracteres.",
+            "passwordsMatch": "As senhas não coincidem."
+        }
     },
     "common": {
         "welcome": "Bem-vindo",
@@ -150,6 +187,27 @@
             "happeningNow": "Acontecendo agora",
             "noCurrentEvents": "Nenhum compromisso ou consulta no momento"
         }
+    },
+    "chat": {
+        "index": {
+            "title": "Selecione um chat",
+            "description": "Escolha um chat na barra lateral para começar a conversar"
+        },
+        "detail": {
+            "loading": "Carregando chat...",
+            "notFound": "Chat não encontrado",
+            "noMessages": "Ainda não há mensagens. Inicie a conversa!",
+            "inputPlaceholder": "Digite uma mensagem...",
+            "unknownUser": "Desconhecido"
+        },
+        "list": {
+            "createPlaceholder": "Criar novo chat...",
+            "empty": "Ainda não há chats. Crie um para começar!"
+        }
+    },
+    "inicio": {
+        "title": "Início",
+        "dashboard": "Dashboard"
     },
     "enterprise": {
         "title": "Minhas Empresas",
